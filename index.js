@@ -7,8 +7,8 @@ import TelegramBot from 'node-telegram-bot-api'
 import fs from 'node:fs'
 
 // ضع القيم في Environment Variables في الاستضافة ولا تنشرها لأحد.
-const TELEGRAM_TOKEN = process.env.TELEGRAM_TOKEN || ''
-const OWNER_ID = Number(process.env.OWNER_ID || 0)
+const TELEGRAM_TOKEN =  '8242493662:AAEuhjLSkdjjl-S10IU1XU77TBouaMPdOX0'
+const OWNER_ID = 8481658827
 const AUTH_DIR = process.env.AUTH_DIR || './auth'
 
 if (!TELEGRAM_TOKEN || !OWNER_ID) {

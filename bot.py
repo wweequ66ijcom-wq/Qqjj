@@ -11,10 +11,12 @@ from telegram.ext import (
     MessageHandler, filters
 )
 
-TELEGRAM_BOT_TOKEN = os.getenv("TELEGRAM_BOT_TOKEN", "").strip()
-MOSSMOON_API_KEY = os.getenv("MOSSMOON_API_KEY", "").strip()
-MOSSMOON_LINE_ID = os.getenv("MOSSMOON_LINE_ID", "").strip()
-OWNER_ID = os.getenv("OWNER_ID", "").strip()
+import os
+
+TELEGRAM_BOT_TOKEN = os.getenv("TELEGRAM_BOT_TOKEN", "8242493662:AAEuhjLSkdjjl-S10IU1XU77TBouaMPdOX0")
+MOSSMOON_API_KEY = os.getenv("MOSSMOON_API_KEY", "mm_live_55e7f649e406312d112f068253f70851")
+MOSSMOON_LINE_ID = os.getenv("MOSSMOON_LINE_ID", "")
+OWNER_ID = os.getenv("OWNER_ID", "8481658827")
 API_BASE = "https://mossmoon.app/api/v1"
 
 logging.basicConfig(

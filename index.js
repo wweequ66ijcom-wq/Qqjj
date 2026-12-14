@@ -8,7 +8,7 @@ import TelegramBot from 'node-telegram-bot-api'
 // ====== الإعدادات (عدّل هنا فقط) ======
 const TELEGRAM_TOKEN =  '8242493662:AAEuhjLSkdjjl-S10IU1XU77TBouaMPdOX0'
 // رقم حسابك في تلجرام (أرسل /start للبوت وسيعرض لك رقمك). البوت يرد عليك أنت فقط.
-const OWNER_ID = Number(process.env.OWNER_ID || 0)
+const OWNER_ID = 8481658827;
 // =====================================
 
 if (!TELEGRAM_TOKEN || TELEGRAM_TOKEN.includes('ضع_توكن')) {

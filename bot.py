@@ -394,41 +394,41 @@ def gen_combo():
     return f"{email}:{password}"
 def main_kb():
     kb=TbMarkup(row_width=1)
-    kb.add(TbButton(fancy_bold("start check"),callback_data="open_check_menu",style="success",icon_custom_emoji_id=E_SEARCH))
-    kb.add(TbButton(fancy_bold("stats"),callback_data="stats",style="primary",icon_custom_emoji_id=E_STATS))
-    kb.row(TbButton(fancy_bold("dev"),url=f"https://t.me/{DEV_USERNAME}",style="success",icon_custom_emoji_id=E_DEV),TbButton(fancy_bold("channel"),url=SUPPORT_CHANNEL,style="success",icon_custom_emoji_id=E_CHAN))
+    kb.add(TbButton(fancy_bold("بدء الفحص"),callback_data="open_check_menu",style="success",icon_custom_emoji_id=E_SEARCH))
+    kb.add(TbButton(fancy_bold("الإحصائيات"),callback_data="stats",style="primary",icon_custom_emoji_id=E_STATS))
+    kb.row(TbButton(fancy_bold("المطور"),url=f"https://t.me/{DEV_USERNAME}",style="success",icon_custom_emoji_id=E_DEV),TbButton(fancy_bold("القناة"),url=SUPPORT_CHANNEL,style="success",icon_custom_emoji_id=E_CHAN))
     return kb
 def check_menu_kb():
     kb=TbMarkup(row_width=1)
-    kb.add(TbButton(fancy_bold("auto check"),callback_data="auto_check",style="success",icon_custom_emoji_id=E_BOLT))
-    kb.add(TbButton(fancy_bold("single check"),callback_data="single_check",style="success",icon_custom_emoji_id=E_SEARCH))
-    kb.add(TbButton(fancy_bold("file check"),callback_data="file_check",style="primary",icon_custom_emoji_id=E_FOLDER))
-    kb.add(TbButton(fancy_bold("proxy setup"),callback_data="proxy_menu",style="primary",icon_custom_emoji_id=E_SHIELD))
-    kb.add(TbButton(fancy_bold("back"),callback_data="back_start",style="danger",icon_custom_emoji_id=E_BACK))
+    kb.add(TbButton(fancy_bold("فحص تلقائي"),callback_data="auto_check",style="success",icon_custom_emoji_id=E_BOLT))
+    kb.add(TbButton(fancy_bold("فحص فردي"),callback_data="single_check",style="success",icon_custom_emoji_id=E_SEARCH))
+    kb.add(TbButton(fancy_bold("فحص ملف"),callback_data="file_check",style="primary",icon_custom_emoji_id=E_FOLDER))
+    kb.add(TbButton(fancy_bold("إعداد البروكسي"),callback_data="proxy_menu",style="primary",icon_custom_emoji_id=E_SHIELD))
+    kb.add(TbButton(fancy_bold("رجوع"),callback_data="back_start",style="danger",icon_custom_emoji_id=E_BACK))
     return kb
 def proxy_menu_kb():
     kb=TbMarkup(row_width=1)
-    kb.add(TbButton(fancy_bold("upload proxies"),callback_data="proxy_upload",style="success",icon_custom_emoji_id=E_LINK))
-    kb.add(TbButton(fancy_bold("clear proxies"),callback_data="proxy_clear",style="danger",icon_custom_emoji_id=E_CROSS))
-    kb.add(TbButton(fancy_bold("back"),callback_data="open_check_menu",style="danger",icon_custom_emoji_id=E_BACK))
+    kb.add(TbButton(fancy_bold("رفع البروكسيات"),callback_data="proxy_upload",style="success",icon_custom_emoji_id=E_LINK))
+    kb.add(TbButton(fancy_bold("مسح البروكسيات"),callback_data="proxy_clear",style="danger",icon_custom_emoji_id=E_CROSS))
+    kb.add(TbButton(fancy_bold("رجوع"),callback_data="open_check_menu",style="danger",icon_custom_emoji_id=E_BACK))
     return kb
 def cancel_kb():
     kb=TbMarkup()
-    kb.add(TbButton(fancy_bold("cancel"),callback_data="back_start",style="danger",icon_custom_emoji_id=E_BACK))
+    kb.add(TbButton(fancy_bold("إلغاء"),callback_data="back_start",style="danger",icon_custom_emoji_id=E_BACK))
     return kb
 def stop_auto_kb():
     kb=TbMarkup()
-    kb.add(TbButton(fancy_bold("stop auto"),callback_data="stop_auto",style="danger",icon_custom_emoji_id=E_CROSS))
+    kb.add(TbButton(fancy_bold("إيقاف التلقائي"),callback_data="stop_auto",style="danger",icon_custom_emoji_id=E_CROSS))
     return kb
 def report_kb():
     kb=TbMarkup(row_width=1)
-    kb.add(TbButton(fancy_bold("new check"),callback_data="open_check_menu",style="success",icon_custom_emoji_id=E_SEARCH))
-    kb.add(TbButton(fancy_bold("main menu"),callback_data="back_start",style="success",icon_custom_emoji_id=E_HOME))
+    kb.add(TbButton(fancy_bold("فحص جديد"),callback_data="open_check_menu",style="success",icon_custom_emoji_id=E_SEARCH))
+    kb.add(TbButton(fancy_bold("القائمة الرئيسية"),callback_data="back_start",style="success",icon_custom_emoji_id=E_HOME))
     return kb
 def stats_kb():
     kb=TbMarkup()
-    kb.add(TbButton(fancy_bold("refresh"),callback_data="stats",style="success",icon_custom_emoji_id=E_STATS))
-    kb.add(TbButton(fancy_bold("back"),callback_data="back_start",style="danger",icon_custom_emoji_id=E_BACK))
+    kb.add(TbButton(fancy_bold("تحديث"),callback_data="stats",style="success",icon_custom_emoji_id=E_STATS))
+    kb.add(TbButton(fancy_bold("رجوع"),callback_data="back_start",style="danger",icon_custom_emoji_id=E_BACK))
     return kb
 def send_safe(chat_id,text,kb=None):
     try: return bot.send_message(chat_id,text,reply_markup=kb,disable_web_page_preview=True)
@@ -450,45 +450,45 @@ def send_photo_safe(chat_id,photo,caption,kb=None):
     except: return send_safe(chat_id,caption,kb)
 def format_result(r):
     kind=get_kind(r)
-    icons={"paid":(E_PREMIUM,"💎","PAID ACCOUNT"),"paid_exhausted":(E_WARN,"🥀","PAID (exhausted)"),"free":(E_CHECK,"🆓","FREE ACCOUNT"),"staff":(E_STAR,"👑","STAFF ACCOUNT"),"mfa":(E_SHIELD,"🔑","MFA REQUIRED"),"exhausted":(E_WARN,"⛔","EXHAUSTED"),"oauth":(E_LINK,"🔐","OAUTH ONLY"),"bad":(E_CROSS,"❌","BAD CREDENTIALS"),"error":(E_WARN,"⚠️","ERROR")}
+    icons={"paid":(E_PREMIUM,"💎","حساب مدفوع"),"paid_exhausted":(E_WARN,"🥀","مدفوع (منتهي)"),"free":(E_CHECK,"🆓","حساب مجاني"),"staff":(E_STAR,"👑","STAFF ACCOUNT"),"mfa":(E_SHIELD,"🔑","يتطلب MFA"),"exhausted":(E_WARN,"⛔","منتهي"),"oauth":(E_LINK,"🔐","OAuth فقط"),"bad":(E_CROSS,"❌","بيانات خاطئة"),"error":(E_WARN,"⚠️","خطأ")}
     emo_id,emo_char,title=icons.get(kind,icons["error"])
-    L=[f'<tg-emoji emoji-id="{emo_id}">{emo_char}</tg-emoji> <b>{F(title)}</b>',f"━━━━━━━━━━━━━━━━━━━━",f'<tg-emoji emoji-id="{E_MAIL}">📧</tg-emoji> <b>{F("Email")}:</b> <code>{esc(r.get("email"))}</code>',f'<tg-emoji emoji-id="{E_SHIELD}">🔑</tg-emoji> <b>{F("Password")}:</b> <code>{esc(r.get("password"))}</code>']
-    if r.get("uid"): L.append(f'<tg-emoji emoji-id="{E_ID}">🆔</tg-emoji> <b>{F("UID")}:</b> <code>{esc(r["uid"])}</code>')
-    if r.get("username"): L.append(f'<tg-emoji emoji-id="{E_USER}">👤</tg-emoji> <b>{F("Username")}:</b> @{esc(r["username"])}')
-    if r.get("display_name"): L.append(f'<tg-emoji emoji-id="{E_USER}">📛</tg-emoji> <b>{F("Name")}:</b> {esc(r["display_name"])}')
+    L=[f'<tg-emoji emoji-id="{emo_id}">{emo_char}</tg-emoji> <b>{F(title)}</b>',f"━━━━━━━━━━━━━━━━━━━━",f'<tg-emoji emoji-id="{E_MAIL}">📧</tg-emoji> <b>{F("الإيميل")}:</b> <code>{esc(r.get("email"))}</code>',f'<tg-emoji emoji-id="{E_SHIELD}">🔑</tg-emoji> <b>{F("كلمة المرور")}:</b> <code>{esc(r.get("password"))}</code>']
+    if r.get("uid"): L.append(f'<tg-emoji emoji-id="{E_ID}">🆔</tg-emoji> <b>{F("المعرّف")}:</b> <code>{esc(r["uid"])}</code>')
+    if r.get("username"): L.append(f'<tg-emoji emoji-id="{E_USER}">👤</tg-emoji> <b>{F("المستخدم")}:</b> @{esc(r["username"])}')
+    if r.get("display_name"): L.append(f'<tg-emoji emoji-id="{E_USER}">📛</tg-emoji> <b>{F("الاسم")}:</b> {esc(r["display_name"])}')
     if r.get("status")=="hit":
         L.append("━━━━━━━━━━━━━━━━━━━━")
-        if r.get("plan"): L.append(f'<tg-emoji emoji-id="{E_PREMIUM}">💼</tg-emoji> <b>{F("Plan")}:</b> {esc(plan_label(r["plan"]))}')
-        if r.get("credits") is not None: L.append(f'<tg-emoji emoji-id="{E_DIAMOND}">💰</tg-emoji> <b>{F("Credits")}:</b> {esc(r["credits"])}/{esc(r.get("credits_granted"))}')
-        if r.get("daily_limit"): L.append(f'<tg-emoji emoji-id="{E_STATS}">📊</tg-emoji> <b>{F("Daily")}:</b> {esc(r.get("daily_remaining"))}/{esc(r["daily_limit"])}')
-        if r.get("cloud_remaining") is not None: L.append(f'<tg-emoji emoji-id="{E_STATS}">☁️</tg-emoji> <b>{F("Cloud")}:</b> {esc(r["cloud_remaining"])}')
-        if r.get("ai_remaining") is not None: L.append(f'<tg-emoji emoji-id="{E_STATS}">🧠</tg-emoji> <b>{F("AI")}:</b> {esc(r["ai_remaining"])}')
-        if r.get("num_projects"): L.append(f'<tg-emoji emoji-id="{E_FOLDER}">📁</tg-emoji> <b>{F("Projects")}:</b> {esc(r["num_projects"])}')
-        if r.get("referral_code"): L.append(f'<tg-emoji emoji-id="{E_LINK}">🎁</tg-emoji> <b>{F("Referral")}:</b> <code>{esc(r["referral_code"])}</code>')
-        if r.get("joined"): L.append(f'<tg-emoji emoji-id="{E_TIME}">📅</tg-emoji> <b>{F("Joined")}:</b> {esc(human_time(r["joined"]))}')
-        if r.get("is_staff") is True: L.append(f'<tg-emoji emoji-id="{E_STAR}">👑</tg-emoji> <b>{F("STAFF ACCOUNT")}</b>')
-    if r.get("reason") and kind in ("error","bad","oauth","exhausted"): L.append(f'<tg-emoji emoji-id="{E_INFO}">ℹ️</tg-emoji> <b>{F("Reason")}:</b> {esc(r["reason"])}')
+        if r.get("plan"): L.append(f'<tg-emoji emoji-id="{E_PREMIUM}">💼</tg-emoji> <b>{F("الخطة")}:</b> {esc(plan_label(r["plan"]))}')
+        if r.get("credits") is not None: L.append(f'<tg-emoji emoji-id="{E_DIAMOND}">💰</tg-emoji> <b>{F("الكريديت")}:</b> {esc(r["credits"])}/{esc(r.get("credits_granted"))}')
+        if r.get("daily_limit"): L.append(f'<tg-emoji emoji-id="{E_STATS}">📊</tg-emoji> <b>{F("اليومي")}:</b> {esc(r.get("daily_remaining"))}/{esc(r["daily_limit"])}')
+        if r.get("cloud_remaining") is not None: L.append(f'<tg-emoji emoji-id="{E_STATS}">☁️</tg-emoji> <b>{F("السحابة")}:</b> {esc(r["cloud_remaining"])}')
+        if r.get("ai_remaining") is not None: L.append(f'<tg-emoji emoji-id="{E_STATS}">🧠</tg-emoji> <b>{F("الذكاء")}:</b> {esc(r["ai_remaining"])}')
+        if r.get("num_projects"): L.append(f'<tg-emoji emoji-id="{E_FOLDER}">📁</tg-emoji> <b>{F("المشاريع")}:</b> {esc(r["num_projects"])}')
+        if r.get("referral_code"): L.append(f'<tg-emoji emoji-id="{E_LINK}">🎁</tg-emoji> <b>{F("الإحالة")}:</b> <code>{esc(r["referral_code"])}</code>')
+        if r.get("joined"): L.append(f'<tg-emoji emoji-id="{E_TIME}">📅</tg-emoji> <b>{F("تاريخ الانضمام")}:</b> {esc(human_time(r["joined"]))}')
+        if r.get("is_staff") is True: L.append(f'<tg-emoji emoji-id="{E_STAR}">👑</tg-emoji> <b>{F("حساب STAFF")}</b>')
+    if r.get("reason") and kind in ("error","bad","oauth","exhausted"): L.append(f'<tg-emoji emoji-id="{E_INFO}">ℹ️</tg-emoji> <b>{F("السبب")}:</b> {esc(r["reason"])}')
     L.append("━━━━━━━━━━━━━━━━━━━━")
-    L.append(f'<tg-emoji emoji-id="{E_DEV}">👨‍💻</tg-emoji> <b>{F("Dev")}:</b> @{DEV_USERNAME}')
-    L.append(f'<tg-emoji emoji-id="{E_CHAN}">📢</tg-emoji> <b>{F("Channel")}:</b> {esc(SUPPORT_CHANNEL)}')
+    L.append(f'<tg-emoji emoji-id="{E_DEV}">👨‍💻</tg-emoji> <b>{F("المطور")}:</b> @{DEV_USERNAME}')
+    L.append(f'<tg-emoji emoji-id="{E_CHAN}">📢</tg-emoji> <b>{F("القناة")}:</b> {esc(SUPPORT_CHANNEL)}')
     return "\n".join(L)
 @bot.message_handler(commands=['start'])
 def cmd_start(message):
     user_states.pop(message.from_user.id,None)
-    welcome=(f'<tg-emoji emoji-id="{E_ROCKET}">🚀</tg-emoji> <b>{F("Welcome")} {esc(message.from_user.first_name)}</b>\n'"━━━━━━━━━━━━━━━━━━━━\n"f'<tg-emoji emoji-id="{E_BOT}">🤖</tg-emoji> <b>{F("Lovable Checker Bot")}</b>\n\n'f'<tg-emoji emoji-id="{E_INFO}">ℹ️</tg-emoji> {F("Check Lovable.dev accounts instantly")}\n\n'f'<tg-emoji emoji-id="{E_BOLT}">⚡</tg-emoji> {F("Press")} <b>{fancy_bold("start check")}</b> {F("to begin")}')
+    welcome=(f'<tg-emoji emoji-id="{E_ROCKET}">🚀</tg-emoji> <b>{F("أهلاً")} {esc(message.from_user.first_name)}</b>\n'"━━━━━━━━━━━━━━━━━━━━\n"f'<tg-emoji emoji-id="{E_BOT}">🤖</tg-emoji> <b>{F("بوت فحص Lovable")}</b>\n\n'f'<tg-emoji emoji-id="{E_INFO}">ℹ️</tg-emoji> {F("افحص حسابات Lovable.dev فوراً")}\n\n'f'<tg-emoji emoji-id="{E_BOLT}">⚡</tg-emoji> {F("اضغط")} <b>{fancy_bold("بدء الفحص")}</b> {F("للبدء")}')
     send_photo_safe(message.chat.id,WELCOME_PHOTO,welcome,main_kb())
 @bot.message_handler(commands=['help'])
 def cmd_help(message):
-    text=(f'<tg-emoji emoji-id="{E_INFO}">ℹ️</tg-emoji> <b>{F("Help")}</b>\n'"━━━━━━━━━━━━━━━━━━━━\n\n"f'<tg-emoji emoji-id="{E_BOLT}">⚡</tg-emoji> <b>{fancy_bold("auto check")}</b> — {F("auto generate + check")}\n'f'<tg-emoji emoji-id="{E_SEARCH}">🔍</tg-emoji> <b>{fancy_bold("single check")}</b> — {F("check one combo")}\n'f'<tg-emoji emoji-id="{E_FOLDER}">📁</tg-emoji> <b>{fancy_bold("file check")}</b> — {F("upload combo file")}\n'f'<tg-emoji emoji-id="{E_SHIELD}">🛡</tg-emoji> <b>{fancy_bold("proxy setup")}</b> — {F("upload proxies")}\n'f'<tg-emoji emoji-id="{E_STATS}">📊</tg-emoji> <b>{fancy_bold("stats")}</b> — {F("view statistics")}')
+    text=(f'<tg-emoji emoji-id="{E_INFO}">ℹ️</tg-emoji> <b>{F("المساعدة")}</b>\n'"━━━━━━━━━━━━━━━━━━━━\n\n"f'<tg-emoji emoji-id="{E_BOLT}">⚡</tg-emoji> <b>{fancy_bold("فحص تلقائي")}</b> — {F("توليد وفحص تلقائي")}\n'f'<tg-emoji emoji-id="{E_SEARCH}">🔍</tg-emoji> <b>{fancy_bold("فحص فردي")}</b> — {F("فحص كومبو واحد")}\n'f'<tg-emoji emoji-id="{E_FOLDER}">📁</tg-emoji> <b>{fancy_bold("فحص ملف")}</b> — {F("رفع ملف كومبو")}\n'f'<tg-emoji emoji-id="{E_SHIELD}">🛡</tg-emoji> <b>{fancy_bold("إعداد البروكسي")}</b> — {F("رفع البروكسيات")}\n'f'<tg-emoji emoji-id="{E_STATS}">📊</tg-emoji> <b>{fancy_bold("الإحصائيات")}</b> — {F("عرض الإحصائيات")}')
     send_safe(message.chat.id,text,main_kb())
 @bot.message_handler(commands=['cancel'])
 def cmd_cancel(message):
     user_states.pop(message.from_user.id,None)
     AUTO_STOP[message.chat.id]=True
-    send_safe(message.chat.id,f"✅ {F('Cancelled')}",main_kb())
+    send_safe(message.chat.id,f"✅ {F('تم الإلغاء')}",main_kb())
 @bot.message_handler(commands=['proxy'])
 def cmd_proxy(message):
-    text=(f'<tg-emoji emoji-id="{E_SHIELD}">🛡</tg-emoji> <b>{F("Proxy Setup")}</b>\n'"━━━━━━━━━━━━━━━━━━━━\n\n"f'<tg-emoji emoji-id="{E_INFO}">ℹ️</tg-emoji> {F("Current")}: <code>{len(_PROXY_POOL)}</code>\n'f'{F("Upload .txt with proxies")}\n'f'{F("Format")}: <code>ip:port</code> {F("or")} <code>user:pass@ip:port</code>')
+    text=(f'<tg-emoji emoji-id="{E_SHIELD}">🛡</tg-emoji> <b>{F("إعداد البروكسي")}</b>\n'"━━━━━━━━━━━━━━━━━━━━\n\n"f'<tg-emoji emoji-id="{E_INFO}">ℹ️</tg-emoji> {F("الحالي")}: <code>{len(_PROXY_POOL)}</code>\n'f'{F("ارفع ملف .txt يحتوي البروكسيات")}\n'f'{F("الصيغة")}: <code>ip:port</code> {F("أو")} <code>user:pass@ip:port</code>')
     send_safe(message.chat.id,text,proxy_menu_kb())
 def auto_check_worker(chat_id,count):
     AUTO_STOP[chat_id]=False
@@ -496,7 +496,7 @@ def auto_check_worker(chat_id,count):
     _STOP.clear()
     ok_total=0
     paid_found=0
-    msg=send_safe(chat_id,f'<tg-emoji emoji-id="{E_BOLT}">⚡</tg-emoji> <b>{F("Auto check started")}</b>\n'f'<b>{F("Target")}:</b> {count} {F("combos")}\n'f'<b>{F("Proxies")}:</b> {len(_PROXY_POOL)}',stop_auto_kb())
+    msg=send_safe(chat_id,f'<tg-emoji emoji-id="{E_BOLT}">⚡</tg-emoji> <b>{F("بدأ الفحص التلقائي")}</b>\n'f'<b>{F("الهدف")}:</b> {count} {F("كومبو")}\n'f'<b>{F("البروكسيات")}:</b> {len(_PROXY_POOL)}',stop_auto_kb())
     start_time=time.time()
     for i in range(1,count+1):
         if AUTO_STOP.get(chat_id): break
@@ -519,13 +519,13 @@ def auto_check_worker(chat_id,count):
                 elapsed=time.time()-start_time
                 speed=i/elapsed if elapsed>0 else 0
                 try:
-                    bot.edit_message_text(f'<tg-emoji emoji-id="{E_BOLT}">⚡</tg-emoji> <b>{F("Auto check running")}</b>\n'"━━━━━━━━━━━━━━━━━━━━\n"f'<tg-emoji emoji-id="{E_EYE}">👁</tg-emoji> <b>{F("Progress")}:</b> {i}/{count}\n'f'<tg-emoji emoji-id="{E_PREMIUM}">💎</tg-emoji> <b>{F("Paid")}:</b> {paid_found}\n'f'<tg-emoji emoji-id="{E_STATS}">📊</tg-emoji> <b>{F("Speed")}:</b> {speed:.2f}/s',chat_id,msg.message_id,reply_markup=stop_auto_kb(),parse_mode="HTML")
+                    bot.edit_message_text(f'<tg-emoji emoji-id="{E_BOLT}">⚡</tg-emoji> <b>{F("الفحص التلقائي يعمل")}</b>\n'"━━━━━━━━━━━━━━━━━━━━\n"f'<tg-emoji emoji-id="{E_EYE}">👁</tg-emoji> <b>{F("التقدم")}:</b> {i}/{count}\n'f'<tg-emoji emoji-id="{E_PREMIUM}">💎</tg-emoji> <b>{F("المدفوعة")}:</b> {paid_found}\n'f'<tg-emoji emoji-id="{E_STATS}">📊</tg-emoji> <b>{F("السرعة")}:</b> {speed:.2f}/s',chat_id,msg.message_id,reply_markup=stop_auto_kb(),parse_mode="HTML")
                 except: pass
             time.sleep(CFG["combo_delay"]*(0.5+random.random()))
         except Exception as e: print(f"[auto] {e}")
     elapsed=time.time()-start_time
     AUTO_RUNNING[chat_id]=False
-    send_safe(chat_id,f'<tg-emoji emoji-id="{E_CHECK}">✅</tg-emoji> <b>{F("Auto check done")}</b>\n'"━━━━━━━━━━━━━━━━━━━━\n"f'<tg-emoji emoji-id="{E_EYE}">👁</tg-emoji> <b>{F("Checked")}:</b> {ok_total}\n'f'<tg-emoji emoji-id="{E_PREMIUM}">💎</tg-emoji> <b>{F("Paid")}:</b> {paid_found}\n'f'<tg-emoji emoji-id="{E_TIME}">⏰</tg-emoji> <b>{F("Time")}:</b> {elapsed:.1f}s',main_kb())
+    send_safe(chat_id,f'<tg-emoji emoji-id="{E_CHECK}">✅</tg-emoji> <b>{F("انتهى الفحص التلقائي")}</b>\n'"━━━━━━━━━━━━━━━━━━━━\n"f'<tg-emoji emoji-id="{E_EYE}">👁</tg-emoji> <b>{F("تم فحص")}:</b> {ok_total}\n'f'<tg-emoji emoji-id="{E_PREMIUM}">💎</tg-emoji> <b>{F("المدفوعة")}:</b> {paid_found}\n'f'<tg-emoji emoji-id="{E_TIME}">⏰</tg-emoji> <b>{F("الوقت")}:</b> {elapsed:.1f}s',main_kb())
 @bot.callback_query_handler(func=lambda c: True)
 def cb_handler(call):
     try:
@@ -536,41 +536,41 @@ def cb_handler(call):
         bot.answer_callback_query(call.id)
         if data=="open_check_menu":
             user_states[uid]=None
-            text=(f'<tg-emoji emoji-id="{E_SEARCH}">🔍</tg-emoji> <b>{F("Check Menu")}</b>\n'"━━━━━━━━━━━━━━━━━━━━\n"f'<tg-emoji emoji-id="{E_INFO}">ℹ️</tg-emoji> {F("Choose checking mode")}')
+            text=(f'<tg-emoji emoji-id="{E_SEARCH}">🔍</tg-emoji> <b>{F("قائمة الفحص")}</b>\n'"━━━━━━━━━━━━━━━━━━━━\n"f'<tg-emoji emoji-id="{E_INFO}">ℹ️</tg-emoji> {F("اختر نوع الفحص")}')
             edit_safe(chat_id,msg_id,text,check_menu_kb())
         elif data=="auto_check":
             user_states[uid]="auto_count"
-            text=(f'<tg-emoji emoji-id="{E_BOLT}">⚡</tg-emoji> <b>{F("Auto Check")}</b>\n'"━━━━━━━━━━━━━━━━━━━━\n\n"f'<tg-emoji emoji-id="{E_INFO}">ℹ️</tg-emoji> {F("Send number of combos")}\n'f'{F("Example")}: <code>50</code>')
+            text=(f'<tg-emoji emoji-id="{E_BOLT}">⚡</tg-emoji> <b>{F("الفحص التلقائي")}</b>\n'"━━━━━━━━━━━━━━━━━━━━\n\n"f'<tg-emoji emoji-id="{E_INFO}">ℹ️</tg-emoji> {F("أرسل عدد الكومبو")}\n'f'{F("مثال")}: <code>50</code>')
             edit_safe(chat_id,msg_id,text,cancel_kb())
         elif data=="single_check":
             user_states[uid]="waiting_combo"
-            text=(f'<tg-emoji emoji-id="{E_SEARCH}">🔍</tg-emoji> <b>{F("Single Check")}</b>\n'"━━━━━━━━━━━━━━━━━━━━\n\n"f'<tg-emoji emoji-id="{E_INFO}">ℹ️</tg-emoji> <b>{F("Send")}:</b>\n'f'<code>email:password</code>')
+            text=(f'<tg-emoji emoji-id="{E_SEARCH}">🔍</tg-emoji> <b>{F("فحص فردي")}</b>\n'"━━━━━━━━━━━━━━━━━━━━\n\n"f'<tg-emoji emoji-id="{E_INFO}">ℹ️</tg-emoji> <b>{F("أرسل")}:</b>\n'f'<code>email:password</code>')
             edit_safe(chat_id,msg_id,text,cancel_kb())
         elif data=="file_check":
             user_states[uid]="waiting_file"
-            text=(f'<tg-emoji emoji-id="{E_FOLDER}">📁</tg-emoji> <b>{F("File Check")}</b>\n'"━━━━━━━━━━━━━━━━━━━━\n\n"f'<tg-emoji emoji-id="{E_INFO}">ℹ️</tg-emoji> {F("Send .txt file with combos")}\n'f'{F("Format")}: <code>email:password</code>')
+            text=(f'<tg-emoji emoji-id="{E_FOLDER}">📁</tg-emoji> <b>{F("فحص ملف")}</b>\n'"━━━━━━━━━━━━━━━━━━━━\n\n"f'<tg-emoji emoji-id="{E_INFO}">ℹ️</tg-emoji> {F("أرسل ملف .txt يحتوي الكومبو")}\n'f'{F("الصيغة")}: <code>email:password</code>')
             edit_safe(chat_id,msg_id,text,cancel_kb())
         elif data=="proxy_menu":
-            text=(f'<tg-emoji emoji-id="{E_SHIELD}">🛡</tg-emoji> <b>{F("Proxy Setup")}</b>\n'"━━━━━━━━━━━━━━━━━━━━\n\n"f'<tg-emoji emoji-id="{E_INFO}">ℹ️</tg-emoji> {F("Current")}: <code>{len(_PROXY_POOL)}</code>')
+            text=(f'<tg-emoji emoji-id="{E_SHIELD}">🛡</tg-emoji> <b>{F("إعداد البروكسي")}</b>\n'"━━━━━━━━━━━━━━━━━━━━\n\n"f'<tg-emoji emoji-id="{E_INFO}">ℹ️</tg-emoji> {F("الحالي")}: <code>{len(_PROXY_POOL)}</code>')
             edit_safe(chat_id,msg_id,text,proxy_menu_kb())
         elif data=="proxy_upload":
             user_states[uid]="waiting_proxy"
-            text=(f'<tg-emoji emoji-id="{E_LINK}">🔗</tg-emoji> <b>{F("Upload Proxies")}</b>\n'"━━━━━━━━━━━━━━━━━━━━\n\n"f'{F("Send .txt with one proxy per line")}')
+            text=(f'<tg-emoji emoji-id="{E_LINK}">🔗</tg-emoji> <b>{F("رفع البروكسيات")}</b>\n'"━━━━━━━━━━━━━━━━━━━━\n\n"f'{F("أرسل ملف .txt فيه بروكسي في كل سطر")}')
             edit_safe(chat_id,msg_id,text,cancel_kb())
         elif data=="proxy_clear":
             _PROXY_POOL.clear(); _PROXY_BAD.clear(); _PROXY_COOL.clear()
-            text=(f'<tg-emoji emoji-id="{E_CHECK}">✅</tg-emoji> <b>{F("Proxies cleared")}</b>')
+            text=(f'<tg-emoji emoji-id="{E_CHECK}">✅</tg-emoji> <b>{F("تم مسح البروكسيات")}</b>')
             edit_safe(chat_id,msg_id,text,proxy_menu_kb())
         elif data=="stop_auto":
             AUTO_STOP[chat_id]=True
             _STOP.set()
         elif data=="stats":
             with STATS_LOCK: s=dict(STATS)
-            text=(f'<tg-emoji emoji-id="{E_STATS}">📊</tg-emoji> <b>{F("Statistics")}</b>\n'"━━━━━━━━━━━━━━━━━━━━\n\n"f'<tg-emoji emoji-id="{E_EYE}">👁</tg-emoji> <b>{F("Total")}:</b> <code>{s["total"]}</code>\n'f'<tg-emoji emoji-id="{E_PREMIUM}">💎</tg-emoji> <b>{F("Paid")}:</b> <code>{s["paid"]}</code>\n'f'<tg-emoji emoji-id="{E_CHECK}">🆓</tg-emoji> <b>{F("Free")}:</b> <code>{s["free"]}</code>\n'f'<tg-emoji emoji-id="{E_CROSS}">❌</tg-emoji> <b>{F("Bad")}:</b> <code>{s["bad"]}</code>\n'f'<tg-emoji emoji-id="{E_WARN}">⚠️</tg-emoji> <b>{F("Errors")}:</b> <code>{s["error"]}</code>\n'f'<tg-emoji emoji-id="{E_SHIELD}">🛡</tg-emoji> <b>{F("Proxies")}:</b> <code>{len(_PROXY_POOL)}</code>')
+            text=(f'<tg-emoji emoji-id="{E_STATS}">📊</tg-emoji> <b>{F("الإحصائيات")}</b>\n'"━━━━━━━━━━━━━━━━━━━━\n\n"f'<tg-emoji emoji-id="{E_EYE}">👁</tg-emoji> <b>{F("الإجمالي")}:</b> <code>{s["total"]}</code>\n'f'<tg-emoji emoji-id="{E_PREMIUM}">💎</tg-emoji> <b>{F("المدفوعة")}:</b> <code>{s["paid"]}</code>\n'f'<tg-emoji emoji-id="{E_CHECK}">🆓</tg-emoji> <b>{F("المجانية")}:</b> <code>{s["free"]}</code>\n'f'<tg-emoji emoji-id="{E_CROSS}">❌</tg-emoji> <b>{F("الخاطئة")}:</b> <code>{s["bad"]}</code>\n'f'<tg-emoji emoji-id="{E_WARN}">⚠️</tg-emoji> <b>{F("الأخطاء")}:</b> <code>{s["error"]}</code>\n'f'<tg-emoji emoji-id="{E_SHIELD}">🛡</tg-emoji> <b>{F("البروكسيات")}:</b> <code>{len(_PROXY_POOL)}</code>')
             edit_safe(chat_id,msg_id,text,stats_kb())
         elif data=="back_start":
             user_states[uid]=None
-            welcome=(f'<tg-emoji emoji-id="{E_ROCKET}">🚀</tg-emoji> <b>{F("Welcome")} {esc(call.from_user.first_name)}</b>\n'"━━━━━━━━━━━━━━━━━━━━\n"f'<tg-emoji emoji-id="{E_INFO}">ℹ️</tg-emoji> {F("Choose from menu")}:')
+            welcome=(f'<tg-emoji emoji-id="{E_ROCKET}">🚀</tg-emoji> <b>{F("أهلاً")} {esc(call.from_user.first_name)}</b>\n'"━━━━━━━━━━━━━━━━━━━━\n"f'<tg-emoji emoji-id="{E_INFO}">ℹ️</tg-emoji> {F("اختر من القائمة")}:')
             edit_safe(chat_id,msg_id,welcome,main_kb())
     except Exception as e: print(f"[!] cb: {e}")
 @bot.message_handler(func=lambda m: True,content_types=['text'])
@@ -585,18 +585,18 @@ def msg_handler(message):
         try:
             count=int(text)
             if count<1 or count>5000:
-                send_safe(chat_id,f"❌ {F('Enter 1-5000')}",main_kb()); return
+                send_safe(chat_id,f"❌ {F('أدخل رقم من 1 إلى 5000')}",main_kb()); return
         except:
-            send_safe(chat_id,f"❌ {F('Invalid number')}",main_kb()); return
+            send_safe(chat_id,f"❌ {F('رقم غير صحيح')}",main_kb()); return
         if AUTO_RUNNING.get(chat_id):
-            send_safe(chat_id,f"⚠️ {F('Already running')}",main_kb()); return
+            send_safe(chat_id,f"⚠️ {F('الفحص شغّال بالفعل')}",main_kb()); return
         threading.Thread(target=auto_check_worker,args=(chat_id,count),daemon=True).start()
         return
     if state=="waiting_combo":
         user_states[uid]=None
         if ":" not in text:
-            send_safe(chat_id,f'❌ <b>{F("Invalid format")}</b>\n{F("Send")} <code>email:password</code>',main_kb()); return
-        m=send_safe(chat_id,f'<tg-emoji emoji-id="{E_BOLT}">⚡</tg-emoji> <b>{F("Checking...")}</b>\n<code>{esc(text.split(":",1)[0])}</code>')
+            send_safe(chat_id,f'❌ <b>{F("صيغة غير صحيحة")}</b>\n{F("أرسل")} <code>email:password</code>',main_kb()); return
+        m=send_safe(chat_id,f'<tg-emoji emoji-id="{E_BOLT}">⚡</tg-emoji> <b>{F("جاري الفحص...")}</b>\n<code>{esc(text.split(":",1)[0])}</code>')
         try:
             r=check_with_retries(text)
             kind=get_kind(r)
@@ -611,32 +611,32 @@ def msg_handler(message):
         except Exception as e:
             try: bot.delete_message(chat_id,m.message_id)
             except: pass
-            send_safe(chat_id,f'❌ <b>{F("Error")}:</b> {esc(str(e)[:150])}',main_kb())
+            send_safe(chat_id,f'❌ <b>{F("خطأ")}:</b> {esc(str(e)[:150])}',main_kb())
         return
     if state=="waiting_file":
-        send_safe(chat_id,f"📁 {F('Send the file as document (.txt)')}",main_kb()); return
+        send_safe(chat_id,f"📁 {F('أرسل الملف كمستند (.txt)')}",main_kb()); return
     if state=="waiting_proxy":
-        send_safe(chat_id,f"🛡 {F('Send proxies as .txt file')}",main_kb()); return
-    send_safe(chat_id,f'<tg-emoji emoji-id="{E_INFO}">ℹ️</tg-emoji> {F("Choose from menu")}\n/start',main_kb())
+        send_safe(chat_id,f"🛡 {F('أرسل البروكسيات كملف .txt')}",main_kb()); return
+    send_safe(chat_id,f'<tg-emoji emoji-id="{E_INFO}">ℹ️</tg-emoji> {F("اختر من القائمة")}\n/start',main_kb())
 @bot.message_handler(content_types=['document'])
 def doc_handler(message):
     uid=message.from_user.id
     chat_id=message.chat.id
     state=user_states.get(uid)
     if state not in ("waiting_file","waiting_proxy"):
-        send_safe(chat_id,f"ℹ️ {F('No file expected')}",main_kb()); return
+        send_safe(chat_id,f"ℹ️ {F('لا يوجد ملف مطلوب')}",main_kb()); return
     try:
         file_info=bot.get_file(message.document.file_id)
         content=bot.download_file(file_info.file_path).decode("utf-8",errors="ignore")
     except Exception as e:
-        send_safe(chat_id,f"❌ {F('Download failed')}: {esc(str(e)[:100])}",main_kb()); return
+        send_safe(chat_id,f"❌ {F('فشل التحميل')}: {esc(str(e)[:100])}",main_kb()); return
     if state=="waiting_proxy":
         user_states[uid]=None
         proxies=load_proxies(content)
         _PROXY_POOL.clear()
         _PROXY_POOL.extend(proxies)
         _PROXY_BAD.clear(); _PROXY_COOL.clear()
-        send_safe(chat_id,f'<tg-emoji emoji-id="{E_CHECK}">✅</tg-emoji> <b>{F("Proxies loaded")}</b>\n'f'{F("Count")}: <code>{len(proxies)}</code>',main_kb())
+        send_safe(chat_id,f'<tg-emoji emoji-id="{E_CHECK}">✅</tg-emoji> <b>{F("تم تحميل البروكسيات")}</b>\n'f'{F("العدد")}: <code>{len(proxies)}</code>',main_kb())
         return
     user_states[uid]=None
     combos=[]
@@ -645,8 +645,8 @@ def doc_handler(message):
         if not line or line.startswith("#"): continue
         if ":" in line: combos.append(line)
     if not combos:
-        send_safe(chat_id,f"❌ {F('No valid combos')}",main_kb()); return
-    send_safe(chat_id,f'📁 <b>{F("File loaded")}</b>: {len(combos)} {F("combos")}')
+        send_safe(chat_id,f"❌ {F('لا يوجد كومبو صحيح')}",main_kb()); return
+    send_safe(chat_id,f'📁 <b>{F("تم تحميل الملف")}</b>: {len(combos)} {F("كومبو")}')
     def file_worker():
         for combo in combos[:2000]:
             if AUTO_STOP.get(chat_id): break
@@ -663,7 +663,7 @@ def doc_handler(message):
                     send_safe(chat_id,format_result(r),report_kb())
                     time.sleep(0.3)
             except: pass
-        send_safe(chat_id,f'✅ <b>{F("File check done")}</b>',main_kb())
+        send_safe(chat_id,f'✅ <b>{F("انتهى فحص الملف")}</b>',main_kb())
     threading.Thread(target=file_worker,daemon=True).start()
 def main():
     print("🚀 Starting bot...")

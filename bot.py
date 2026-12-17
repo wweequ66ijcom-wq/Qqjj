@@ -418,7 +418,11 @@ def cancel_kb():
     return kb
 def stop_auto_kb():
     kb=TbMarkup()
-    kb.add(TbButton(fancy_bold("إيقاف التلقائي"),callback_data="stop_auto",style="danger",icon_custom_emoji_id=E_CROSS))
+    kb.add(TbButton(fancy_bold("إيقاف الفحص"),callback_data="stop_auto",style="danger",icon_custom_emoji_id=E_CROSS))
+    return kb
+def stop_scan_kb():
+    kb=TbMarkup()
+    kb.add(TbButton(fancy_bold("إيقاف الفحص"),callback_data="stop_scan",style="danger",icon_custom_emoji_id=E_CROSS))
     return kb
 def report_kb():
     kb=TbMarkup(row_width=1)
@@ -484,7 +488,9 @@ def cmd_help(message):
 @bot.message_handler(commands=['cancel'])
 def cmd_cancel(message):
     user_states.pop(message.from_user.id,None)
-    AUTO_STOP[message.chat.id]=True
+    if AUTO_RUNNING.get(message.chat.id):
+        AUTO_STOP[message.chat.id]=True
+        _STOP.set()
     send_safe(message.chat.id,f"✅ {F('تم الإلغاء')}",main_kb())
 @bot.message_handler(commands=['proxy'])
 def cmd_proxy(message):
@@ -561,9 +567,13 @@ def cb_handler(call):
             _PROXY_POOL.clear(); _PROXY_BAD.clear(); _PROXY_COOL.clear()
             text=(f'<tg-emoji emoji-id="{E_CHECK}">✅</tg-emoji> <b>{F("تم مسح البروكسيات")}</b>')
             edit_safe(chat_id,msg_id,text,proxy_menu_kb())
-        elif data=="stop_auto":
-            AUTO_STOP[chat_id]=True
-            _STOP.set()
+        elif data in ("stop_auto","stop_scan"):
+            if AUTO_RUNNING.get(chat_id):
+                AUTO_STOP[chat_id]=True
+                _STOP.set()
+                send_safe(chat_id,f'<tg-emoji emoji-id="{E_WARN}">⚠️</tg-emoji> <b>{F("جاري إيقاف الفحص")}</b>\n'f'{F("سيتم الإيقاف بعد الكومبو الحالي")}',main_kb())
+            else:
+                send_safe(chat_id,f'<tg-emoji emoji-id="{E_INFO}">ℹ️</tg-emoji> {F("لا يوجد فحص شغال حالياً")}',main_kb())
         elif data=="stats":
             with STATS_LOCK: s=dict(STATS)
             text=(f'<tg-emoji emoji-id="{E_STATS}">📊</tg-emoji> <b>{F("الإحصائيات")}</b>\n'"━━━━━━━━━━━━━━━━━━━━\n\n"f'<tg-emoji emoji-id="{E_EYE}">👁</tg-emoji> <b>{F("الإجمالي")}:</b> <code>{s["total"]}</code>\n'f'<tg-emoji emoji-id="{E_PREMIUM}">💎</tg-emoji> <b>{F("المدفوعة")}:</b> <code>{s["paid"]}</code>\n'f'<tg-emoji emoji-id="{E_CHECK}">🆓</tg-emoji> <b>{F("المجانية")}:</b> <code>{s["free"]}</code>\n'f'<tg-emoji emoji-id="{E_CROSS}">❌</tg-emoji> <b>{F("الخاطئة")}:</b> <code>{s["bad"]}</code>\n'f'<tg-emoji emoji-id="{E_WARN}">⚠️</tg-emoji> <b>{F("الأخطاء")}:</b> <code>{s["error"]}</code>\n'f'<tg-emoji emoji-id="{E_SHIELD}">🛡</tg-emoji> <b>{F("البروكسيات")}:</b> <code>{len(_PROXY_POOL)}</code>')
@@ -597,6 +607,8 @@ def msg_handler(message):
         if ":" not in text:
             send_safe(chat_id,f'❌ <b>{F("صيغة غير صحيحة")}</b>\n{F("أرسل")} <code>email:password</code>',main_kb()); return
         m=send_safe(chat_id,f'<tg-emoji emoji-id="{E_BOLT}">⚡</tg-emoji> <b>{F("جاري الفحص...")}</b>\n<code>{esc(text.split(":",1)[0])}</code>')
+        _STOP.clear()
+        AUTO_STOP[chat_id]=False
         try:
             r=check_with_retries(text)
             kind=get_kind(r)
@@ -646,8 +658,18 @@ def doc_handler(message):
         if ":" in line: combos.append(line)
     if not combos:
         send_safe(chat_id,f"❌ {F('لا يوجد كومبو صحيح')}",main_kb()); return
+    if AUTO_RUNNING.get(chat_id):
+        send_safe(chat_id,f"⚠️ {F('يوجد فحص شغال بالفعل')}",main_kb()); return
+    total=min(len(combos),2000)
     send_safe(chat_id,f'📁 <b>{F("تم تحميل الملف")}</b>: {len(combos)} {F("كومبو")}')
     def file_worker():
+        AUTO_STOP[chat_id]=False
+        AUTO_RUNNING[chat_id]=True
+        _STOP.clear()
+        done=0
+        hits=0
+        start_time=time.time()
+        msg=send_safe(chat_id,f'<tg-emoji emoji-id="{E_FOLDER}">📁</tg-emoji> <b>{F("جاري فحص الملف")}</b>\n'"━━━━━━━━━━━━━━━━━━━━\n"f'<tg-emoji emoji-id="{E_EYE}">👁</tg-emoji> <b>{F("التقدم")}:</b> 0/{total}\n'f'<tg-emoji emoji-id="{E_PREMIUM}">💎</tg-emoji> <b>{F("المدفوعة")}:</b> 0\n'f'<tg-emoji emoji-id="{E_STATS}">📊</tg-emoji> <b>{F("السرعة")}:</b> 0.00/s',stop_scan_kb())
         for combo in combos[:2000]:
             if AUTO_STOP.get(chat_id): break
             try:
@@ -656,14 +678,27 @@ def doc_handler(message):
                 kind=get_kind(r)
                 with STATS_LOCK:
                     STATS["total"]+=1
-                    if kind in ("paid","paid_exhausted","staff"): STATS["paid"]+=1
+                    if kind in ("paid","paid_exhausted","staff"):
+                        STATS["paid"]+=1; hits+=1
                     elif kind in STATS: STATS[kind]+=1
                     else: STATS["error"]+=1
+                done+=1
                 if kind in ("paid","staff","free","mfa"):
                     send_safe(chat_id,format_result(r),report_kb())
                     time.sleep(0.3)
+                if done%10==0 and msg is not None:
+                    elapsed=time.time()-start_time
+                    speed=done/elapsed if elapsed>0 else 0
+                    try:
+                        bot.edit_message_text(f'<tg-emoji emoji-id="{E_FOLDER}">📁</tg-emoji> <b>{F("جاري فحص الملف")}</b>\n'"━━━━━━━━━━━━━━━━━━━━\n"f'<tg-emoji emoji-id="{E_EYE}">👁</tg-emoji> <b>{F("التقدم")}:</b> {done}/{total}\n'f'<tg-emoji emoji-id="{E_PREMIUM}">💎</tg-emoji> <b>{F("المدفوعة")}:</b> {hits}\n'f'<tg-emoji emoji-id="{E_STATS}">📊</tg-emoji> <b>{F("السرعة")}:</b> {speed:.2f}/s',chat_id,msg.message_id,reply_markup=stop_scan_kb(),parse_mode="HTML")
+                    except: pass
             except: pass
-        send_safe(chat_id,f'✅ <b>{F("انتهى فحص الملف")}</b>',main_kb())
+        elapsed=time.time()-start_time
+        AUTO_RUNNING[chat_id]=False
+        stopped=bool(AUTO_STOP.get(chat_id))
+        AUTO_STOP[chat_id]=False
+        title="تم إيقاف فحص الملف" if stopped else "انتهى فحص الملف"
+        send_safe(chat_id,f'<tg-emoji emoji-id="{E_CHECK}">✅</tg-emoji> <b>{F(title)}</b>\n'"━━━━━━━━━━━━━━━━━━━━\n"f'<tg-emoji emoji-id="{E_EYE}">👁</tg-emoji> <b>{F("تم فحص")}:</b> {done}/{total}\n'f'<tg-emoji emoji-id="{E_PREMIUM}">💎</tg-emoji> <b>{F("المدفوعة")}:</b> {hits}\n'f'<tg-emoji emoji-id="{E_TIME}">⏰</tg-emoji> <b>{F("الوقت")}:</b> {elapsed:.1f}s',main_kb())
     threading.Thread(target=file_worker,daemon=True).start()
 def main():
     print("🚀 Starting bot...")
